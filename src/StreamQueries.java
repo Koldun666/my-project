@@ -11,6 +11,8 @@ public class StreamQueries {
         query4_LockCapable(devices);
         query5_AverageLockBattery(devices);
         query6_UniqueRooms(devices);
+        query7_AllCapabilities(devices);
+        query8_TotalLockBattery(devices);
     }
 
     private static void query1_DevicesPerRoom(List<Actuator> devices) {
@@ -63,5 +65,21 @@ public class StreamQueries {
                 .distinct()
                 .sorted()
                 .forEach(r -> System.out.println("   " + r));
+    }
+    private static void query7_AllCapabilities(List<Actuator> devices) {
+        System.out.println("\n7) Все используемые возможности (flatMap):");
+        devices.stream()
+                .flatMap(a -> a.getDesired().keySet().stream())
+                .distinct()
+                .sorted()
+                .forEach(c -> System.out.println("   " + c));
+    }
+
+    private static void query8_TotalLockBattery(List<Actuator> devices) {
+        int total = devices.stream()
+                .filter(a -> a instanceof LockActuator)
+                .mapToInt(a -> ((LockActuator) a).getBattery())
+                .sum();
+        System.out.println("\n8) Суммарный заряд замков: " + total + "%");
     }
 }
