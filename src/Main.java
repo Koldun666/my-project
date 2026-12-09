@@ -71,7 +71,7 @@ public class Main {
             .filter(a -> !a.getState().isInSync()).map(Actuator::getId).sorted().toList());
         System.out.println("Поддерживают lock: " + data.stream()
             .filter(a -> a.isCapabilitySupported("lock")).map(Actuator::getId).toList());
-        check(registry.removeByRoom("Кухня")==2 && registry.consistent(), "Удаление по условию");
+        StreamQueries.runAll(registry.snapshot()); check(registry.removeByRoom("Кухня")==2 && registry.consistent(), "Удаление по условию");
         check(registry.snapshot().size()==2, "Итоговый размер");
 
     }

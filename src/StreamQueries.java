@@ -13,6 +13,8 @@ public class StreamQueries {
         query6_UniqueRooms(devices);
         query7_AllCapabilities(devices);
         query8_TotalLockBattery(devices);
+        query9_PartitionBySync(devices);
+        query10_AllSyncedInRoom(devices, "Кухня");
     }
 
     private static void query1_DevicesPerRoom(List<Actuator> devices) {
@@ -81,5 +83,18 @@ public class StreamQueries {
                 .mapToInt(a -> ((LockActuator) a).getBattery())
                 .sum();
         System.out.println("\n8) Суммарный заряд замков: " + total + "%");
+    }
+    private static void query9_PartitionBySync(List<Actuator> devices) {
+        Map<Boolean, List<Actuator>> parts = devices.stream()
+                .collect(Collectors.partitioningBy(a -> a.getState().isInSync()));
+        System.out.println("\n9) Синхронизированные: " + parts.get(true).size()
+                + ", несинхронизированные: " + parts.get(false).size());
+    }
+
+    private static void query10_AllSyncedInRoom(List<Actuator> devices, String room) {
+        boolean all = devices.stream()
+                .filter(a -> a.getRoom().equals(room))
+                .allMatch(a -> a.getState().isInSync());
+        System.out.println("\n10) Все ли устройства в комнате '" + room + "' синхронизированы: " + all);
     }
 }
