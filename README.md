@@ -14,5 +14,10 @@ java -cp out Main
 
 ## Структура
 - \src/\ — 10 исходников
-- \esult.txt\ — эталонный вывод
+- \
+esult.txt\ — эталонный вывод
 - \Report_Lab5.docx\ — отчёт
+
+## Stream API (ЛР5 ч.2)
+В классе `StreamQueries` реализованы 10 запросов через Stream API:
+группировка, средние значения, фильтрация, flatMap, partitioningBy, allMatch.
