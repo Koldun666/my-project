@@ -5,6 +5,7 @@ public class StreamQueries {
 
     public static void runAll(List<Actuator> devices) {
         System.out.println("\n=== ЛР5 ч.2: Stream API ===");
+
         query1_DevicesPerRoom(devices);
         query2_AverageBrightness(devices);
         query3_UnsyncedDevices(devices);
@@ -28,8 +29,8 @@ public class StreamQueries {
 
     private static void query2_AverageBrightness(List<Actuator> devices) {
         OptionalDouble avg = devices.stream()
-                .filter(a -> a instanceof LightActuator)
-                .mapToInt(a -> ((LightActuator) a).getBrightness())
+                .filter(a -> a.isCapabilitySupported("brightness"))
+                .mapToInt(a -> Integer.parseInt(a.getDesired().get("brightness")))
                 .average();
         System.out.println("\n2) Средняя яркость ламп: "
                 + avg.stream().mapToObj(v -> String.format("%.1f%%", v)).findFirst().orElse("нет ламп"));
@@ -42,6 +43,7 @@ public class StreamQueries {
                 .sorted(Comparator.comparing(Actuator::getId))
                 .forEach(a -> System.out.println("   " + a.getId() + " — " + a.getRoom()));
     }
+
     private static void query4_LockCapable(List<Actuator> devices) {
         System.out.println("\n4) Устройства с поддержкой 'lock':");
         devices.stream()
@@ -53,8 +55,8 @@ public class StreamQueries {
 
     private static void query5_AverageLockBattery(List<Actuator> devices) {
         OptionalDouble avg = devices.stream()
-                .filter(a -> a instanceof LockActuator)
-                .mapToInt(a -> ((LockActuator) a).getBattery())
+                .filter(a -> a instanceof BatteryReporter)
+                .mapToInt(a -> ((BatteryReporter) a).getBattery())
                 .average();
         System.out.println("\n5) Средний заряд замков: "
                 + avg.stream().mapToObj(v -> String.format("%.1f%%", v)).findFirst().orElse("нет замков"));
@@ -68,6 +70,7 @@ public class StreamQueries {
                 .sorted()
                 .forEach(r -> System.out.println("   " + r));
     }
+
     private static void query7_AllCapabilities(List<Actuator> devices) {
         System.out.println("\n7) Все используемые возможности (flatMap):");
         devices.stream()
@@ -79,11 +82,12 @@ public class StreamQueries {
 
     private static void query8_TotalLockBattery(List<Actuator> devices) {
         int total = devices.stream()
-                .filter(a -> a instanceof LockActuator)
-                .mapToInt(a -> ((LockActuator) a).getBattery())
+                .filter(a -> a instanceof BatteryReporter)
+                .mapToInt(a -> ((BatteryReporter) a).getBattery())
                 .sum();
         System.out.println("\n8) Суммарный заряд замков: " + total + "%");
     }
+
     private static void query9_PartitionBySync(List<Actuator> devices) {
         Map<Boolean, List<Actuator>> parts = devices.stream()
                 .collect(Collectors.partitioningBy(a -> a.getState().isInSync()));
