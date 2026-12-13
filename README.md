@@ -1,23 +1,18 @@
 ﻿# Курсовой проект ООП — Реестр актуаторов IoT «Умный дом»
 
-Лабораторная работа №5: коллекции и модель состояния устройства.
+Курсовая работа по ООП: наследование, коллекции, модель состояния, Stream API, архитектурный рефакторинг (SRP, DIP, OCP) и графический интерфейс на JavaFX.
 
 ## Требования
-- JDK 21 (подойдёт 17+)
+- JDK 21+ (подойдёт 17+, проверено на JDK 21/25)
+- JavaFX SDK 21 (например, `C:\javafx-sdk-21.0.13.1`)
 
-## Сборка и запуск
-\\\ash
-mkdir -p out
-javac -encoding UTF-8 -d out src/*.java
-java -cp out Main
-\\\
+## Запуск JavaFX-версии
 
-## Структура
-- \src/\ — 10 исходников
-- \
-esult.txt\ — эталонный вывод
-- \Report_Lab5.docx\ — отчёт
+### В IntelliJ IDEA
+`Run → Edit Configurations → VM options`:
+--module-path "C:\javafx-sdk-21.0.13.1\lib" --add-modules javafx.controls,javafx.fxml
 
-## Stream API (ЛР5 ч.2)
-В классе `StreamQueries` реализованы 10 запросов через Stream API:
-группировка, средние значения, фильтрация, flatMap, partitioningBy, allMatch.
+### Из терминала (Git Bash)
+```bash
+javac --module-path /c/javafx-sdk-21.0.13.1/lib --add-modules javafx.controls,javafx.fxml -encoding UTF-8 -d out src/*.java
+java --module-path /c/javafx-sdk-21.0.13.1/lib --add-modules javafx.controls,javafx.fxml -cp out Main
