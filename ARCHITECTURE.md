@@ -36,3 +36,13 @@ presentation.presentation.StreamQueries всё ещё знает строков�
 
 ## 7. Выводы
 Разделение ответственности и введение портов уменьшило связанность, устранило switch и instanceof по конкретным типам. Добавление новой возможности требует ≤ 2 файлов и не меняет базовый класс.
+
+## Слоистая структура (физически)
+- `src/domain/` — Actuator, *Actuator, Capability-*, DeviceState, Protocol, Searchable,
+  ActuatorRepository, BatteryReporter, ActuatorRegistry
+- `src/infrastructure/` — InMemoryActuatorRepository
+- `src/presentation/` — Main (JavaFX), StreamQueries
+
+Направление зависимостей: presentation → domain ← infrastructure.
+domain не импортирует infrastructure и presentation.
+Конкретная реализация InMemoryActuatorRepository создаётся только в presentation/Main.
