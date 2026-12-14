@@ -1,6 +1,6 @@
-import java.util.*;
+package domain;
 
-class ThermostatActuator extends Actuator {
+public class ThermostatActuator extends Actuator {
     public ThermostatActuator(String id, String room, int target, int current) {
         super(id, "thermostat", "Climate", Protocol.THREAD_MATTER, room, "hub-1");
         registerCapability(new TemperatureCapability());

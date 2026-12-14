@@ -1,3 +1,5 @@
+package domain;
+
 public class ColorCapability implements Capability {
     @Override public String key() { return "color"; }
     @Override public void validate(String value) {

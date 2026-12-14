@@ -1,6 +1,8 @@
+package domain;
+
 import java.util.*;
 
-abstract class Actuator implements Cloneable, Searchable {
+public abstract class Actuator implements Cloneable, Searchable {
     private final String id, type, manufacturer, room, gatewayId;
     private final Protocol protocol;
     private DeviceState state = new DeviceState();

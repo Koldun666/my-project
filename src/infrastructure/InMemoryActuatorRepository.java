@@ -1,3 +1,8 @@
+package infrastructure;
+
+import domain.Actuator;
+import domain.ActuatorRepository;
+
 import java.util.*;
 
 public class InMemoryActuatorRepository implements ActuatorRepository {
