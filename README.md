@@ -16,3 +16,11 @@
 ```bash
 javac --module-path /c/javafx-sdk-21.0.13.1/lib --add-modules javafx.controls,javafx.fxml -encoding UTF-8 -d out src/*.java
 java --module-path /c/javafx-sdk-21.0.13.1/lib --add-modules javafx.controls,javafx.fxml -cp out presentation.Main
+
+## Структура проекта
+- `src/domain/` — бизнес-слой (Actuator, наследники, Capability, DeviceState, порты, реестр)
+- `src/infrastructure/` — InMemoryActuatorRepository (реализация порта)
+- `src/presentation/` — Main (JavaFX), StreamQueries
+- `ARCHITECTURE.md` — описание ЛР5.3
+- `result.txt` — эталонный консольный вывод
+- `Report_Lab5.docx` — отчёт
