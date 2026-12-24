@@ -1,6 +1,6 @@
-import java.util.*;
+package domain;
 
-class LockActuator extends Actuator implements BatteryReporter {
+public class LockActuator extends Actuator implements BatteryReporter {
     public LockActuator(String id, String room, boolean locked, int battery) {
         super(id, "lock", "Secure", Protocol.ZWAVE, room, "hub-1");
         registerCapability(new BooleanCapability("lock"));

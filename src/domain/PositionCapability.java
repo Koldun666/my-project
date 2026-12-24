@@ -1,5 +1,7 @@
-public class BatteryCapability implements Capability {
-    @Override public String key() { return "battery"; }
+package domain;
+
+public class PositionCapability implements Capability {
+    @Override public String key() { return "position"; }
     @Override public void validate(String value) {
         int v = Integer.parseInt(value);
         if (v < 0 || v > 100) throw new IllegalArgumentException("Диапазон: 0–100");

@@ -15,4 +15,4 @@
 ### Из терминала (Git Bash)
 ```bash
 javac --module-path /c/javafx-sdk-21.0.13.1/lib --add-modules javafx.controls,javafx.fxml -encoding UTF-8 -d out src/*.java
-java --module-path /c/javafx-sdk-21.0.13.1/lib --add-modules javafx.controls,javafx.fxml -cp out Main
+java --module-path /c/javafx-sdk-21.0.13.1/lib --add-modules javafx.controls,javafx.fxml -cp out presentation.Main

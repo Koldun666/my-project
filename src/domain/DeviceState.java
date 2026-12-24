@@ -1,6 +1,8 @@
+package domain;
+
 import java.util.*;
 
-final class DeviceState {
+public final class DeviceState {
     private Map<String, String> desired = new LinkedHashMap<>();
     private Map<String, String> reported = new LinkedHashMap<>();
 

@@ -1,6 +1,6 @@
-import java.util.*;
+package domain;
 
-class LightActuator extends Actuator {
+public class LightActuator extends Actuator {
     public LightActuator(String id, String room, int brightness, int temperature) {
         super(id, "light", "SmartLight", Protocol.ZIGBEE, room, "hub-1");
         registerCapability(new BrightnessCapability());

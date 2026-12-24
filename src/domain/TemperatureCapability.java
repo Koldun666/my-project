@@ -1,3 +1,5 @@
+package domain;
+
 public class TemperatureCapability implements Capability {
     @Override public String key() { return "temperature"; }
     @Override public void validate(String value) {

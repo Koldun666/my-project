@@ -1,3 +1,5 @@
+package domain;
+
 import java.util.Set;
 
 public class ModeCapability implements Capability {

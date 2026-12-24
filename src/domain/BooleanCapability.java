@@ -1,3 +1,5 @@
+package domain;
+
 public class BooleanCapability implements Capability {
     private final String key;
     public BooleanCapability(String key) { this.key = key; }

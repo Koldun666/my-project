@@ -1,7 +1,9 @@
+package domain;
+
 import java.util.*;
 import java.util.stream.Collectors;
 
-final class ActuatorRegistry implements Iterable<Actuator> {
+public final class ActuatorRegistry implements Iterable<Actuator> {
     private final ActuatorRepository repository;
 
     public ActuatorRegistry(ActuatorRepository repository) {

@@ -1,6 +1,6 @@
-import java.util.*;
+package domain;
 
-class CurtainActuator extends Actuator {
+public class CurtainActuator extends Actuator {
     public CurtainActuator(String id, String room, int position) {
         super(id, "curtain", "WindowTech", Protocol.WIFI, room, "hub-1");
         registerCapability(new PositionCapability());
