@@ -8,6 +8,9 @@ public class StreamQueries {
         query1_DevicesPerRoom(devices);
         query2_AverageBrightness(devices);
         query3_UnsyncedDevices(devices);
+        query4_LockCapable(devices);
+        query5_AverageLockBattery(devices);
+        query6_UniqueRooms(devices);
     }
 
     private static void query1_DevicesPerRoom(List<Actuator> devices) {
@@ -34,5 +37,31 @@ public class StreamQueries {
                 .filter(a -> !a.getState().isInSync())
                 .sorted(Comparator.comparing(Actuator::getId))
                 .forEach(a -> System.out.println("   " + a.getId() + " — " + a.getRoom()));
+    }
+    private static void query4_LockCapable(List<Actuator> devices) {
+        System.out.println("\n4) Устройства с поддержкой 'lock':");
+        devices.stream()
+                .filter(a -> a.isCapabilitySupported("lock"))
+                .map(Actuator::getId)
+                .sorted()
+                .forEach(id -> System.out.println("   " + id));
+    }
+
+    private static void query5_AverageLockBattery(List<Actuator> devices) {
+        OptionalDouble avg = devices.stream()
+                .filter(a -> a instanceof LockActuator)
+                .mapToInt(a -> ((LockActuator) a).getBattery())
+                .average();
+        System.out.println("\n5) Средний заряд замков: "
+                + avg.stream().mapToObj(v -> String.format("%.1f%%", v)).findFirst().orElse("нет замков"));
+    }
+
+    private static void query6_UniqueRooms(List<Actuator> devices) {
+        System.out.println("\n6) Уникальные комнаты (по алфавиту):");
+        devices.stream()
+                .map(Actuator::getRoom)
+                .distinct()
+                .sorted()
+                .forEach(r -> System.out.println("   " + r));
     }
 }
