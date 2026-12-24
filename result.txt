@@ -1,0 +1,37 @@
+L1 [light] SmartLight, ZIGBEE, Кухня, шлюз hub-1, яркость 50%, 4000 K, включён: true
+C1 [curtain] WindowTech, WIFI, Гостиная, шлюз hub-1, позиция 30%, STOP
+T1 [thermostat] Climate, THREAD_MATTER, Кухня, шлюз hub-1, цель 22 °C, факт 20 °C, HEAT
+K1 [lock] Secure, ZWAVE, Прихожая, шлюз hub-1, закрыт, батарея 80%
+PASS: Полиморфное описание
+PASS: Возможности
+PASS: Управление светом
+PASS: Управление шторами
+PASS: Термостат
+PASS: Замок
+PASS: Яркость вне диапазона (Диапазон: 0–100)
+PASS: Позиция вне диапазона (Диапазон: 0–100)
+PASS: Температура вне диапазона (Диапазон: 5–35)
+PASS: Заряд вне диапазона (Диапазон: 0–100)
+PASS: Чужая возможность (Нет возможности: lock)
+PASS: Некорректная команда не меняет состояние
+PASS: Независимая копия
+PASS: equals/hashCode по ID
+PASS: Поиск через интерфейс
+PASS: Термостат ещё не достиг цели
+PASS: Термостат: desired = reported
+PASS: Свет ожидает подтверждения
+PASS: Свет: синхронизация после подтверждения
+PASS: Защитная копия DeviceState
+PASS: Отдельная модель состояния
+PASS: Уникальность ID и три коллекции
+List: [L1 [light] SmartLight, ZIGBEE, Кухня, шлюз hub-1, яркость 100%, 6500 K, включён: false, C1 [curtain] WindowTech, WIFI, Гостиная, шлюз hub-1, позиция 70%, OPEN, T1 [thermostat] Climate, THREAD_MATTER, Кухня, шлюз hub-1, цель 25 °C, факт 25 °C, COOL, K1 [lock] Secure, ZWAVE, Прихожая, шлюз hub-1, открыт, батарея 15%]
+Set: [L1 [light] SmartLight, ZIGBEE, Кухня, шлюз hub-1, яркость 100%, 6500 K, включён: false, C1 [curtain] WindowTech, WIFI, Гостиная, шлюз hub-1, позиция 70%, OPEN, T1 [thermostat] Climate, THREAD_MATTER, Кухня, шлюз hub-1, цель 25 °C, факт 25 °C, COOL, K1 [lock] Secure, ZWAVE, Прихожая, шлюз hub-1, открыт, батарея 15%]
+Map: {L1=L1 [light] SmartLight, ZIGBEE, Кухня, шлюз hub-1, яркость 100%, 6500 K, включён: false, C1=C1 [curtain] WindowTech, WIFI, Гостиная, шлюз hub-1, позиция 70%, OPEN, T1=T1 [thermostat] Climate, THREAD_MATTER, Кухня, шлюз hub-1, цель 25 °C, факт 25 °C, COOL, K1=K1 [lock] Secure, ZWAVE, Прихожая, шлюз hub-1, открыт, батарея 15%}
+PASS: Поиск по комнате
+Сортировка: [C1 [curtain] WindowTech, WIFI, Гостиная, шлюз hub-1, позиция 70%, OPEN, L1 [light] SmartLight, ZIGBEE, Кухня, шлюз hub-1, яркость 100%, 6500 K, включён: false, T1 [thermostat] Climate, THREAD_MATTER, Кухня, шлюз hub-1, цель 25 °C, факт 25 °C, COOL, K1 [lock] Secure, ZWAVE, Прихожая, шлюз hub-1, открыт, батарея 15%]
+PASS: Средний заряд замков
+Группировка по комнате: {Гостиная=1, Кухня=2, Прихожая=1}
+Несинхронизированные: [C1, K1]
+Поддерживают lock: [K1]
+PASS: Удаление по условию
+PASS: Итоговый размер
