@@ -1,7 +1,38 @@
 import java.util.*;
+import java.util.stream.*;
 
 public class StreamQueries {
+
     public static void runAll(List<Actuator> devices) {
-        // TODO: Stream API queries
+        System.out.println("\n=== ЛР5 ч.2: Stream API ===");
+        query1_DevicesPerRoom(devices);
+        query2_AverageBrightness(devices);
+        query3_UnsyncedDevices(devices);
+    }
+
+    private static void query1_DevicesPerRoom(List<Actuator> devices) {
+        System.out.println("\n1) Устройств по комнатам (топ комнат):");
+        Map<String, Long> counts = devices.stream()
+                .collect(Collectors.groupingBy(Actuator::getRoom, Collectors.counting()));
+        counts.entrySet().stream()
+                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
+                .forEach(e -> System.out.println("   " + e.getKey() + ": " + e.getValue()));
+    }
+
+    private static void query2_AverageBrightness(List<Actuator> devices) {
+        OptionalDouble avg = devices.stream()
+                .filter(a -> a instanceof LightActuator)
+                .mapToInt(a -> ((LightActuator) a).getBrightness())
+                .average();
+        System.out.println("\n2) Средняя яркость ламп: "
+                + avg.stream().mapToObj(v -> String.format("%.1f%%", v)).findFirst().orElse("нет ламп"));
+    }
+
+    private static void query3_UnsyncedDevices(List<Actuator> devices) {
+        System.out.println("\n3) Несинхронизированные устройства:");
+        devices.stream()
+                .filter(a -> !a.getState().isInSync())
+                .sorted(Comparator.comparing(Actuator::getId))
+                .forEach(a -> System.out.println("   " + a.getId() + " — " + a.getRoom()));
     }
 }
